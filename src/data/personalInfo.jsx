@@ -28,4 +28,3 @@ export const workflow = [
   { icon: <FaBug />, title: "Test", desc: "Debug & Optimize" },
   { icon: <FaRocket />, title: "Deploy", desc: "Launch & Maintain" }
 ];
-console.log("hello usman")

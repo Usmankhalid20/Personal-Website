@@ -6,10 +6,11 @@ import GravityBackground from '../../components/effects/GravityBackground';
 import SplitText from '../../components/ui/SplitText';
 import MagneticButton from '../../components/ui/MagneticButton';
 import Typewriter from '../../components/ui/Typewriter';
+import PanoramaSphere from '../../components/effects/PanoramaSphere';
 
 export default function Home() {
   const handleDownloadCV = () => {
-    const cvUrl = "/resume/Usman_Khalid_CV.pdf";
+    const cvUrl = encodeURI("/resume/junior full stack.pdf");
     const link = document.createElement('a');
     link.href = cvUrl;
     link.download = 'Usman_Khalid_CV.pdf';
@@ -135,8 +136,10 @@ export default function Home() {
           transition={{ duration: 1, delay: 0.5 }}
           className="order-1 lg:order-2 flex justify-center relative"
         >
-          {/* Glass Card Background for Image */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-primary-500/10 to-secondary-500/10 rounded-full blur-3xl transform rotate-12 scale-110" />
+          {/* 3D panorama sphere behind the portrait */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <PanoramaSphere className="w-[130%] h-[130%] max-w-none" />
+          </div>
           
           {/* Profile Image with Blob Shape */}
           <div 

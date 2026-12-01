@@ -1,5 +1,6 @@
 "use client";
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { FiGithub, FiExternalLink, FiCheckCircle, FiZap, FiStar } from 'react-icons/fi';
 import { FaReact, FaNodeJs, FaFigma } from 'react-icons/fa';
 import { 
@@ -20,7 +21,9 @@ import {
   SiThreedotjs,
   SiFramer,
   SiWebgl,
-  SiOpenai
+  SiOpenai,
+  SiPrisma,
+  SiPostgresql
 } from 'react-icons/si';
 import { TbBrandReactNative } from 'react-icons/tb';
 import { FiCpu } from 'react-icons/fi';
@@ -47,34 +50,53 @@ const techIcons = {
   'Three.js': <SiThreedotjs className="text-gray-900 dark:text-white" />,
   'WebGL': <SiWebgl className="text-red-600" />,
   'Framer Motion': <SiFramer className="text-pink-500" />,
-  'AI API': <SiOpenai className="text-emerald-400" />
+  'AI API': <SiOpenai className="text-emerald-400" />,
+  'Prisma': <SiPrisma className="text-gray-800 dark:text-gray-200" />,
+  'PostgreSQL': <SiPostgresql className="text-sky-600" />
 };
 
-export default function FeaturedProject({ project }) {
+export default function FeaturedProject({ project, index = 0, reverse = false }) {
+  const ref = useRef(null);
+  const reduceMotion = useReducedMotion();
+
+  // Scroll-linked 3D: the screenshot starts tilted back like a screen
+  // and settles flat as the card scrolls into the middle of the viewport.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] });
+  const rotateX = useTransform(scrollYProgress, [0, 1], [reduceMotion ? 0 : 22, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [reduceMotion ? 1 : 0.9, 1]);
+  const imgOpacity = useTransform(scrollYProgress, [0, 0.4], [reduceMotion ? 1 : 0.4, 1]);
+
   if (!project) return null;
 
   const isLive = project.status?.toLowerCase().includes('live');
+  const number = String(index + 1).padStart(2, '0');
 
   return (
-    <motion.div 
+    <motion.div
+      ref={ref}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8 }}
-      className="mb-16 group relative bg-white/80 dark:bg-[#111116]/90 backdrop-blur-xl rounded-3xl overflow-hidden border border-gray-200/80 dark:border-gray-800/80 shadow-2xl flex flex-col lg:flex-row transition-all duration-300 hover:shadow-primary-500/10 hover:border-primary-500/30"
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className={`mb-16 group relative flex flex-col gap-8 lg:gap-12 items-center ${reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'}`}
     >
-      {/* Glow background accent */}
-      <div className="absolute -right-20 -top-20 w-80 h-80 bg-primary-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-primary-500/20 transition-all duration-500" />
-
-      {/* Media & Image Showcase */}
-      <div className="lg:w-7/12 relative h-72 sm:h-96 lg:h-auto overflow-hidden bg-gray-900/5 dark:bg-black/40">
-        <div className="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-transparent z-10 opacity-70 group-hover:opacity-40 transition-opacity duration-300" />
-        
-        <motion.img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-        />
+      {/* Media: 3D screen */}
+      <div className="w-full lg:w-7/12 [perspective:1400px]">
+        <motion.a
+          href={project.demo || project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${project.title}`}
+          style={{ rotateX, scale, opacity: imgOpacity, transformOrigin: 'center bottom' }}
+          className="block relative aspect-[16/10] rounded-2xl overflow-hidden bg-gray-900 border border-gray-200/80 dark:border-gray-800 shadow-[0_30px_60px_-20px_rgba(2,32,71,0.35)] will-change-transform"
+        >
+          <img
+            src={project.image}
+            alt={`${project.title} screenshot`}
+            loading="lazy"
+            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-gray-950/50 via-transparent to-transparent pointer-events-none" />
 
         {/* Top Badges */}
         <div className="absolute top-5 left-5 right-5 z-20 flex justify-between items-center gap-2 flex-wrap">
@@ -82,10 +104,7 @@ export default function FeaturedProject({ project }) {
           <div className="flex items-center gap-2 px-3.5 py-1.5 bg-black/65 backdrop-blur-md text-xs font-semibold text-white rounded-full border border-white/10 shadow-lg">
             {isLive ? (
               <>
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                </span>
+                <span className="inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 <span className="text-emerald-400 font-bold uppercase tracking-wider">{project.status || 'Live System'}</span>
               </>
             ) : (
@@ -103,24 +122,21 @@ export default function FeaturedProject({ project }) {
           </span>
         </div>
 
-        {/* Subtitle Bar Overlay at Bottom of Image */}
-        {project.subtitle && (
-          <div className="absolute bottom-5 left-5 right-5 z-20 hidden sm:block">
-            <span className="text-xs font-medium uppercase tracking-widest text-gray-300/90 bg-black/50 backdrop-blur-md px-3 py-1 rounded-md border border-white/10">
-              {project.subtitle}
-            </span>
-          </div>
-        )}
+        </motion.a>
       </div>
 
       {/* Content & Details Section */}
-      <div className="lg:w-5/12 p-8 md:p-10 flex flex-col justify-between relative z-20">
+      <div className="w-full lg:w-5/12 flex flex-col justify-between relative z-20">
         <div>
           {/* Header Title */}
           <div className="mb-4">
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors tracking-tight">
+            <span className="block font-mono text-sm text-primary-600 dark:text-primary-400 mb-2">{number}</span>
+            <h3 className="text-[28px] md:text-[40px] leading-tight font-extrabold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors tracking-tight">
               {project.title}
             </h3>
+            {project.subtitle && (
+              <p className="mt-2 text-sm font-medium text-gray-500 dark:text-gray-400">{project.subtitle}</p>
+            )}
           </div>
 
           {/* Description */}

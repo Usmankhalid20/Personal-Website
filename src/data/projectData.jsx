@@ -1,6 +1,50 @@
 "use client";
 
+// `flagship: true` projects render as large featured case studies (in this order).
+// Everything else renders in the filterable grid below them.
 const projects = [
+  {
+    id: 'viewspace-360',
+    title: 'ViewSpace — 360° Virtual Tour Engine',
+    subtitle: 'Clean-room, Matterport-inspired 3D tour platform',
+    description: 'An independent virtual tour engine built from scratch with Three.js. Walk through a two-floor apartment in 360°, switch to a 3D dollhouse view, follow a live 2D floor plan, and open 3D-anchored hotspots. Behind it is a multi-tenant platform: property dashboard, direct uploads, background processing jobs, a tour editor and embeddable published tours.',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Three.js', 'WebGL', 'PostgreSQL', 'Redis', 'Tailwind CSS'],
+    github: 'https://github.com/Usmankhalid20/360-Virtual-Apartment',
+    demo: 'https://360-virtual-apartment.vercel.app',
+    image: '/img/viewspace-360.webp',
+    featured: true,
+    flagship: true,
+    status: 'Live & Active',
+    statusColor: 'green',
+    category: '3D & Interactive UI',
+    highlights: [
+      '360° panorama viewer with crossfades and GPU texture cache',
+      'Graph-based first-person navigation across floors',
+      '3D dollhouse view synced with a live 2D floor plan',
+      'Multi-tenant dashboard, tour editor and embeddable tours'
+    ]
+  },
+  {
+    id: 'gry-group-real-estate',
+    title: 'GRY Group — Real Estate Platform',
+    subtitle: 'Design & development of a 360° property platform',
+    description: 'Designed and built the website for GRY Group, a Pakistan-based real estate company serving buyers at home and overseas. Visitors search listings, walk properties in 360° and book a WhatsApp call from the tour. Built as a multi-tenant platform with separate agency and platform admin areas.',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Prisma', 'PostgreSQL', 'Tailwind CSS'],
+    github: 'https://github.com/Usmankhalid20/EstateVista',
+    demo: 'https://estate-vista-gamma.vercel.app',
+    image: '/img/gry-group.webp',
+    featured: true,
+    flagship: true,
+    status: 'Live & Active',
+    statusColor: 'green',
+    category: 'Full Stack & Enterprise',
+    highlights: [
+      'Property search by type, beds, sale or rent',
+      'Embedded 360° walkthroughs per listing',
+      'WhatsApp call booking for overseas buyers',
+      'Agency admin and platform super-admin roles'
+    ]
+  },
   {
     id: 'ai-trending-prompts',
     title: 'AI Trending Prompts Platform',

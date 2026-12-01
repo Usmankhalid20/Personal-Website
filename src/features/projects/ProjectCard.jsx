@@ -1,5 +1,6 @@
 "use client";
 import { motion } from 'framer-motion';
+import TiltCard from '../../components/ui/TiltCard';
 import { FiGithub, FiExternalLink, FiFolder } from 'react-icons/fi';
 import { FaReact, FaNodeJs, FaFigma } from 'react-icons/fa';
 import { 
@@ -20,7 +21,9 @@ import {
   SiThreedotjs,
   SiFramer,
   SiWebgl,
-  SiOpenai
+  SiOpenai,
+  SiPrisma,
+  SiPostgresql
 } from 'react-icons/si';
 import { TbBrandReactNative } from 'react-icons/tb';
 
@@ -46,7 +49,9 @@ const techIcons = {
   'Three.js': <SiThreedotjs className="text-gray-900 dark:text-white" />,
   'WebGL': <SiWebgl className="text-red-600" />,
   'Framer Motion': <SiFramer className="text-pink-500" />,
-  'AI API': <SiOpenai className="text-emerald-400" />
+  'AI API': <SiOpenai className="text-emerald-400" />,
+  'Prisma': <SiPrisma className="text-gray-800 dark:text-gray-200" />,
+  'PostgreSQL': <SiPostgresql className="text-sky-600" />
 };
 
 export default function ProjectCard({ project, index }) {
@@ -59,9 +64,9 @@ export default function ProjectCard({ project, index }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
-      whileHover={{ y: -6 }}
-      className="group relative bg-white/70 dark:bg-[#111116]/80 backdrop-blur-lg rounded-2xl overflow-hidden border border-gray-200/80 dark:border-gray-800/80 shadow-lg hover:shadow-2xl hover:border-primary-500/30 transition-all duration-300 flex flex-col justify-between"
+      className="h-full"
     >
+    <TiltCard className="group relative h-full bg-white dark:bg-[#111116] rounded-2xl overflow-hidden border border-gray-200/80 dark:border-gray-800/80 shadow-md hover:shadow-xl hover:border-primary-500/30 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between">
       {/* Top Image Showcase */}
       <div className="relative h-52 overflow-hidden bg-gray-900/10 dark:bg-black/40">
         {project.image ? (
@@ -168,6 +173,7 @@ export default function ProjectCard({ project, index }) {
           </div>
         </div>
       </div>
+    </TiltCard>
     </motion.div>
   );
 }

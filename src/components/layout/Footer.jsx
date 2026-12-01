@@ -30,9 +30,10 @@ export default function Footer() {
 
   const quickLinks = [
     { name: 'Home', to: 'home' },
-    { name: 'About', to: 'about' },
-    { name: 'Skills', to: 'skills' },
     { name: 'Work', to: 'work' },
+    { name: 'About', to: 'about' },
+    { name: 'Experience', to: 'experience' },
+    { name: 'Skills', to: 'skills' },
     { name: 'Contact', to: 'contact' },
   ];
 

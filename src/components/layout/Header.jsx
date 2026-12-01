@@ -22,10 +22,10 @@ export default function Header() {
 
   const navLinks = [
     { name: 'Home', to: 'home' },
+    { name: 'Work', to: 'work' },
     { name: 'About', to: 'about' },
     { name: 'Experience', to: 'experience' },
     { name: 'Skills', to: 'skills' },
-    { name: 'Work', to: 'work' },
     { name: 'Contact', to: 'contact' },
   ];
 

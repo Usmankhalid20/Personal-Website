@@ -38,15 +38,13 @@ export default function Work() {
     });
   }, [activeCategory, searchQuery]);
 
-  // Featured project is always project index 0 (AI Trending Prompts) unless user is searching/filtering
-  const featuredProject = projects[0];
-  
-  // Show featured project banner when active category is 'All' and search query is empty
+  // Flagship projects get the large case-study layout while the user isn't filtering
+  const flagshipProjects = projects.filter((p) => p.flagship);
   const showFeaturedSection = activeCategory === 'All' && searchQuery.trim() === '';
-  
-  // Grid projects exclude featured project when featured section is displayed
+
+  // Grid projects exclude flagships when the featured section is displayed
   const gridProjects = showFeaturedSection
-    ? filteredProjects.filter((p) => p.id !== featuredProject?.id)
+    ? filteredProjects.filter((p) => !p.flagship)
     : filteredProjects;
 
   return (
@@ -78,15 +76,22 @@ export default function Work() {
         </motion.div>
 
         {/* Featured Flagship Project Banner */}
-        {showFeaturedSection && featuredProject && (
+        {showFeaturedSection && flagshipProjects.length > 0 && (
           <div className="mb-20">
             <div className="flex items-center gap-2 mb-6">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
               <h3 className="text-sm font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
-                Flagship Active Project
+                Currently building
               </h3>
             </div>
-            <FeaturedProject project={featuredProject} />
+            {flagshipProjects.map((project, i) => (
+              <FeaturedProject
+                key={project.id}
+                project={project}
+                index={i}
+                reverse={i % 2 === 1}
+              />
+            ))}
           </div>
         )}
 
