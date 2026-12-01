@@ -2,6 +2,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
+import { Reveal, RevealWords } from '../../components/ui/Reveal';
 
 /**
  * Large featured project. The screenshot starts inset like a window and
@@ -54,9 +55,12 @@ export default function CaseStudy({ project }) {
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <h3 className="text-[2.25rem] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[2.75rem]">
-            {project.title}
-          </h3>
+          <RevealWords
+            as="h3"
+            text={project.title}
+            className="text-[2.25rem] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[2.75rem]"
+          />
+          <Reveal delay={0.1}>
           <p className="mt-2 text-[1.3125rem] leading-snug text-ink">{project.summary}</p>
           <p className="mt-6 max-w-[62ch] text-muted">{project.description}</p>
           <ul className="mt-6 space-y-2 text-muted">
@@ -67,9 +71,11 @@ export default function CaseStudy({ project }) {
               </li>
             ))}
           </ul>
+          </Reveal>
         </div>
 
-        <dl className="grid grid-cols-1 content-start gap-6 text-[0.9375rem] sm:grid-cols-2 lg:col-span-4 lg:col-start-9 lg:grid-cols-1">
+        <Reveal delay={0.2} className="lg:col-span-4 lg:col-start-9">
+        <dl className="grid grid-cols-1 content-start gap-6 text-[0.9375rem] sm:grid-cols-2 lg:grid-cols-1">
           <div className="border-t border-line pt-4">
             <dt className="text-muted">Role</dt>
             <dd className="mt-1 text-ink">{project.role}</dd>
@@ -86,10 +92,10 @@ export default function CaseStudy({ project }) {
                   href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-accent"
+                  className="group inline-flex items-center gap-1.5 font-medium text-accent"
                 >
                   <span className="link-underline">{project.liveLabel}</span>
-                  <FiArrowUpRight size={15} aria-hidden="true" />
+                  <FiArrowUpRight size={15} className="nudge" aria-hidden="true" />
                 </a>
               )}
               <a
@@ -104,6 +110,7 @@ export default function CaseStudy({ project }) {
             </dd>
           </div>
         </dl>
+        </Reveal>
       </div>
     </article>
   );

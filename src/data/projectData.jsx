@@ -42,12 +42,16 @@ export const featuredProjects = [
   },
 ];
 
+// Shown as an image grid. `image` is optional: projects without a public
+// demo (or whose demo sits behind a login) render as text-only entries.
 export const otherProjects = [
   {
     id: 'tissot-3d',
     title: 'TISSOT PRX 3D',
-    summary: 'A scroll-driven 3D product page with an exploded view of the watch movement.',
+    summary: 'A scroll-driven 3D product page that takes the watch apart to show its movement.',
     stack: ['React', 'Three.js', 'WebGL'],
+    image: '/img/projects/tissot-3d.webp',
+    imageAlt: 'Close-up 3D render of a steel TISSOT PRX watch',
     live: 'https://tissot-gamma.vercel.app',
     code: 'https://github.com/Usmankhalid20/3D-websie',
   },
@@ -56,38 +60,43 @@ export const otherProjects = [
     title: 'Trending Prompts',
     summary: 'An AI prompt gallery with search, an admin upload portal and Redis caching.',
     stack: ['Next.js', 'MongoDB', 'Redis', 'Cloudinary'],
+    image: '/img/projects/trending-prompts.webp',
+    imageAlt: 'Trending Prompts homepage with a dark gallery of AI-generated images',
     live: 'https://trending-prompt-six.vercel.app',
     code: 'https://github.com/Usmankhalid20/trending-Prompt-',
   },
   {
     id: 'kitchen-hearth',
     title: 'Kitchen Hearth',
-    summary: 'Turns the ingredients you have into step-by-step recipes with AI.',
+    summary: 'Turns the ingredients you already have into step-by-step recipes with AI.',
     stack: ['Next.js', 'Node.js', 'Express'],
+    image: '/img/projects/kitchen-hearth.webp',
+    imageAlt: 'Kitchen Hearth homepage with a plated salmon dish',
     live: 'https://kitchen-hearth.vercel.app',
     code: 'https://github.com/Usmankhalid20/Frontend-kitchen-hearth',
-  },
-  {
-    id: 'devlearn',
-    title: 'DevLearn',
-    summary: 'A learning tracker with a web app, an Express API and an Expo mobile app.',
-    stack: ['Next.js', 'Express', 'PostgreSQL', 'React Native'],
-    code: 'https://github.com/Usmankhalid20/DevLearn',
-  },
-  {
-    id: 'nextbiz',
-    title: 'NextBiz Directory',
-    summary: 'A business directory with map view, search and an admin dashboard with audit logs.',
-    stack: ['Next.js', 'MongoDB', 'Leaflet'],
-    live: 'https://next-biz-directory.vercel.app',
-    code: 'https://github.com/Usmankhalid20/NextBiz-Directory-',
   },
   {
     id: 'medicare-portal',
     title: 'Medicare quote portal',
     summary: 'Quote requests, lead capture and plan comparison for a Medicare call centre.',
     stack: ['Next.js', 'Node.js', 'MongoDB'],
+    image: '/img/projects/medicare-portal.webp',
+    imageAlt: 'Medicare quote form with plan comparison fields',
     live: 'https://bpo-leads-management.vercel.app',
     code: 'https://github.com/Usmankhalid20/BPO-Leads-Management',
+  },
+  {
+    id: 'devlearn',
+    title: 'DevLearn',
+    summary: 'A learning tracker with a web app, an Express API and an Expo mobile app, plus a 52-week activity heatmap.',
+    stack: ['Next.js', 'Express', 'PostgreSQL', 'React Native'],
+    code: 'https://github.com/Usmankhalid20/DevLearn',
+  },
+  {
+    id: 'nextbiz',
+    title: 'NextBiz Directory',
+    summary: 'A business directory with a map view, live search and an admin dashboard with audit logs.',
+    stack: ['Next.js', 'MongoDB', 'Leaflet'],
+    code: 'https://github.com/Usmankhalid20/NextBiz-Directory-',
   },
 ];

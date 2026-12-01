@@ -1,5 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import { FiArrowRight } from "react-icons/fi";
+import { Reveal, RevealWords } from "../../components/ui/Reveal";
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -135,16 +137,17 @@ export default function Contact() {
     <section id="contact" className="border-t border-line py-20 lg:py-32">
       <div className="shell section-grid">
         <div className="lg:col-span-5">
-          <h2 className="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-[3.5rem]">
-            Have a project in mind?
-          </h2>
-          <p className="mt-6 max-w-[40ch] text-[1.1875rem] leading-relaxed text-muted">
+          <RevealWords
+            text="Have a project in mind?"
+            className="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-[3.5rem]"
+          />
+          <Reveal delay={0.2} as="p" className="mt-6 max-w-[40ch] text-[1.1875rem] leading-relaxed text-muted">
             Send a short note about what you&apos;re building and I&apos;ll get back to you by email.
             I&apos;m open to freelance work and full-time roles.
-          </p>
+          </Reveal>
         </div>
 
-        <div className="lg:col-span-6 lg:col-start-7 lg:pt-3">
+        <Reveal delay={0.15} className="lg:col-span-6 lg:col-start-7 lg:pt-3">
           <form
             onSubmit={handleSubmit}
             className="space-y-5"
@@ -204,17 +207,20 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex h-12 min-w-[10rem] items-center justify-center rounded-full bg-accent px-7 text-[0.9375rem] font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-60"
+                className="btn-primary min-w-[11rem]"
               >
                 {isSubmitting ? (
                   <span className="h-5 w-5 animate-spin rounded-full border-2 border-accent-ink border-t-transparent" aria-label="Sending" />
                 ) : (
-                  'Send message'
+                  <>
+                    Send message
+                    <FiArrowRight size={16} className="nudge nudge-right" aria-hidden="true" />
+                  </>
                 )}
               </button>
             </div>
           </form>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

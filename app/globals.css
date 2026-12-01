@@ -93,6 +93,37 @@ section[id] {
     @apply text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-ink lg:col-span-4;
   }
 
+  /* Primary pill button: lifts slightly, arrow slides on hover, presses on click */
+  .btn-primary {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-7 text-[0.9375rem] font-medium text-accent-ink;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -12px var(--accent);
+  }
+  .btn-primary:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .btn-primary:disabled {
+    opacity: 0.6;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Small arrow inside a link or button that nudges on hover */
+  .nudge {
+    transition: transform 0.25s ease;
+  }
+  .group:hover .nudge,
+  .btn-primary:hover .nudge {
+    transform: translate(2px, -2px);
+  }
+  .group:hover .nudge-right,
+  .btn-primary:hover .nudge-right {
+    transform: translateX(4px);
+  }
+
   /* Text link with an underline that draws in on hover */
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);

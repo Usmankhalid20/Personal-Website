@@ -1,44 +1,40 @@
+// Oldest first; the Experience section reverses it to show the newest role on top.
+// A role counts as "current" when its period contains "Present".
 export const experienceData = [
   {
     id: 1,
     period: "Aug – Sep 2025",
     role: "MERN Stack Intern",
     company: "Tech Solutions Pro",
-    description: "Completed a 1-month intensive internship focused on full-stack web development.",
+    description: "A one-month internship building full-stack features with React and Node.js.",
     contributions: [
-      "Built full-stack features using React and Node.js",
-      "Developed responsive frontend interfaces",
-      "Created RESTful backend APIs"
+      "Full-stack features in React and Node.js",
+      "Responsive frontend interfaces",
+      "REST APIs",
     ],
-    icon: "education",
-    iconBg: "bg-blue-900 dark:bg-blue-800"
   },
   {
     id: 2,
-    period: "Oct 2025 – Present",
+    period: "Oct 2025 – Jun 2026",
     role: "Junior MERN Stack Developer",
     company: "Tech Solutions Pro",
-    description: "Contributing to the development of full-stack web applications with modern technologies.",
+    description: "Built and maintained client web applications on the MERN stack.",
     contributions: [
-      "Implemented secure user authentication",
-      "Worked extensively with MongoDB databases",
-      "Optimized frontend performance and user experience"
+      "Secure user authentication",
+      "MongoDB data modelling",
+      "Frontend performance work",
     ],
-    icon: "work",
-    iconBg: "bg-yellow-600 dark:bg-yellow-500"
   },
   {
     id: 3,
     period: "Jul 2026 – Present",
     role: "Junior MERN Stack Developer",
     company: "AskSunnah AI",
-    description: "Developing and maintaining robust full-stack features for AskSunnah AI.",
+    description: "Building and maintaining full-stack features for AskSunnah AI.",
     contributions: [
-      "Developing scalable backend architectures",
-      "Integrating AI-driven features into the frontend",
-      "Collaborating with cross-functional teams to deliver modern solutions"
+      "Backend services and APIs",
+      "AI-driven features in the frontend",
+      "Shipping with a cross-functional team",
     ],
-    icon: "code",
-    iconBg: "bg-green-700 dark:bg-green-600"
-  }
+  },
 ];
