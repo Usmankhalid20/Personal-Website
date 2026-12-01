@@ -1,103 +1,139 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-sans: "Outfit", sans-serif;
-
-  /* Sea Blue Palette - Sophisticated & Professional */
-  --color-primary-50: #f0f9ff;
-  --color-primary-100: #e0f2fe;
-  --color-primary-200: #bae6fd;
-  --color-primary-300: #7dd3fc;
-  --color-primary-400: #38bdf8;
-  --color-primary-500: #006994; /* Sea Blue - Main Accent */
-  --color-primary-600: #0284c7;
-  --color-primary-700: #0369a1;
-  --color-primary-800: #075985;
-  --color-primary-900: #0c4a6e;
-
-  /* Neutral Grays - Clean & Modern */
-  --color-secondary-50: #f9fafb;
-  --color-secondary-100: #f3f4f6;
-  --color-secondary-200: #e5e7eb;
-  --color-secondary-300: #d1d5db;
-  --color-secondary-400: #9ca3af;
-  --color-secondary-500: #6b7280;
-  --color-secondary-600: #4b5563;
-  --color-secondary-700: #374151;
-  --color-secondary-800: #1f2937;
-  --color-secondary-900: #111827;
-
-  /* Accent - Sea Blue */
-  --color-accent: #006994;
-  --color-accent-glow: rgba(0, 105, 148, 0.5);
+/*
+ * Design tokens — "concrete & patina"
+ * One cool neutral base, one accent. Colours are CSS variables so dark mode
+ * swaps them in one place; components only use the semantic names below.
+ */
+:root {
+  --paper: #efefec;   /* concrete: page background */
+  --raised: #f8f8f6;  /* plaster: frames, form fields */
+  --ink: #1b1d1f;     /* graphite: primary text */
+  --muted: #5e6469;   /* slate: secondary text */
+  --line: #d6d7d2;    /* seam: hairlines */
+  --accent: #2e5e52;  /* patina: links, focus, primary action */
+  --accent-ink: #f3f5f2;
 }
 
-:root {
-  --cursor-size: 20px;
-  --cursor-outline-size: 40px;
+.dark {
+  --paper: #16191c;
+  --raised: #1e2226;
+  --ink: #e7e8e4;
+  --muted: #9aa0a5;
+  --line: #2c3136;
+  --accent: #8dbfae;
+  --accent-ink: #12211d;
+}
+
+@theme inline {
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
-  font-family: "Outfit", sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.6;
   overflow-x: hidden;
-  /* Light Mode: Pure White Background, Dark Gray Text */
-  /* Dark Mode: Deep Black Background, White Text */
-  @apply bg-white text-gray-900 dark:bg-black dark:text-white transition-colors duration-300;
-  @apply text-base md:text-lg; /* Global body scale 16-18px */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-@layer utilities {
-  .text-scale-section {
-    @apply text-[42px] md:text-[56px] leading-tight;
-  }
-  .text-scale-project {
-    @apply text-[28px] md:text-[48px] leading-snug;
-  }
+/* Anchored sections clear the fixed header */
+section[id] {
+  scroll-margin-top: 5rem;
 }
 
-/* Text Selection - Sea Blue */
-/* This section was already correct and didn't cause warnings */
 ::selection {
-  background-color: var(--color-primary-500);
-  color: white;
+  background-color: var(--accent);
+  color: var(--accent-ink);
 }
 
-.dark ::selection {
-  background-color: var(--color-primary-500);
-  color: white;
+/* Visible, consistent keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
+@layer components {
+  /* Page container: 1200px max, consistent side padding */
+  .shell {
+    @apply mx-auto w-full max-w-[1200px] px-6 sm:px-10;
+  }
 
-/* --- REVISED: Use standard CSS for scrollbar track to avoid the :where() wrapper --- */
-::-webkit-scrollbar-track {
-  background-color: var(--color-secondary-100); /* Equivalent to bg-gray-100 */
-}
-.dark ::-webkit-scrollbar-track {
-  background-color: var(--color-secondary-900); /* Equivalent to dark:bg-gray-900 */
-}
+  /* Section rhythm: heading column + content column on desktop */
+  .section-grid {
+    @apply grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-10;
+  }
 
-/* --- REVISED: Use standard CSS for scrollbar thumb --- */
-::-webkit-scrollbar-thumb {
-  background-color: var(--color-secondary-400); /* Equivalent to bg-gray-400 */
-  border-radius: 9999px; /* Equivalent to rounded-full */
-  transition: background-color 0.3s ease;
-}
+  .section-title {
+    @apply text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-ink lg:col-span-4;
+  }
 
-.dark ::-webkit-scrollbar-thumb {
-  background-color: var(--color-secondary-700); /* Equivalent to dark:bg-gray-700 */
-}
+  /* Primary pill button: lifts slightly, arrow slides on hover, presses on click */
+  .btn-primary {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-7 text-[0.9375rem] font-medium text-accent-ink;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -12px var(--accent);
+  }
+  .btn-primary:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .btn-primary:disabled {
+    opacity: 0.6;
+    transform: none;
+    box-shadow: none;
+  }
 
-/* --- REVISED: Use standard CSS for hover state --- */
-::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-primary-500); /* Equivalent to hover:bg-primary-500 */
+  /* Small arrow inside a link or button that nudges on hover */
+  .nudge {
+    transition: transform 0.25s ease;
+  }
+  .group:hover .nudge,
+  .btn-primary:hover .nudge {
+    transform: translate(2px, -2px);
+  }
+  .group:hover .nudge-right,
+  .btn-primary:hover .nudge-right {
+    transform: translateX(4px);
+  }
+
+  /* Text link with an underline that draws in on hover */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
 }

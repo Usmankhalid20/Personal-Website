@@ -1,218 +1,164 @@
 "use client";
-import { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FiGithub, FiSearch, FiX, FiLayers, FiCode } from 'react-icons/fi';
-import projects from '../../data/projectData.jsx';
-import FeaturedProject from './FeaturedProject';
-import ProjectCard from './ProjectCard';
+import { motion } from 'framer-motion';
+import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
+import { featuredProjects, otherProjects } from '../../data/projectData.jsx';
+import { Reveal, RevealWords, ease } from '../../components/ui/Reveal';
+import SectionHeader from '../../components/ui/SectionHeader';
+import CaseStudy from './CaseStudy';
 
 export default function Work() {
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
-
-  // Extract unique categories dynamically
-  const categories = useMemo(() => {
-    const cats = ['All'];
-    projects.forEach((p) => {
-      if (p.category && !cats.includes(p.category)) {
-        cats.push(p.category);
-      }
-    });
-    return cats;
-  }, []);
-
-  // Filter projects by category and search query
-  const filteredProjects = useMemo(() => {
-    return projects.filter((project) => {
-      const matchesCategory =
-        activeCategory === 'All' || project.category === activeCategory;
-      const matchesSearch =
-        searchQuery.trim() === '' ||
-        project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        project.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        project.technologies?.some((tech) =>
-          tech.toLowerCase().includes(searchQuery.toLowerCase())
-        );
-
-      return matchesCategory && matchesSearch;
-    });
-  }, [activeCategory, searchQuery]);
-
-  // Featured project is always project index 0 (AI Trending Prompts) unless user is searching/filtering
-  const featuredProject = projects[0];
-  
-  // Show featured project banner when active category is 'All' and search query is empty
-  const showFeaturedSection = activeCategory === 'All' && searchQuery.trim() === '';
-  
-  // Grid projects exclude featured project when featured section is displayed
-  const gridProjects = showFeaturedSection
-    ? filteredProjects.filter((p) => p.id !== featuredProject?.id)
-    : filteredProjects;
+  const withImage = otherProjects.filter((p) => p.image);
+  const textOnly = otherProjects.filter((p) => !p.image);
 
   return (
-    <section id="work" className="py-28 px-6 sm:px-12 bg-gray-50/50 dark:bg-[#0a0a0c] transition-colors duration-300 relative overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary-500/5 rounded-full blur-[140px] pointer-events-none" />
+    <section id="work" className="border-t border-line pt-20 pb-12 lg:pt-28">
+      <div className="shell">
+        <div className="section-grid">
+          <RevealWords
+            text="Selected work"
+            className="text-[2rem] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[2.5rem] lg:col-span-4"
+          />
+          <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-6">
+            <p className="max-w-[52ch] text-[1.1875rem] leading-relaxed text-muted">
+              Two products I&apos;m building now, both about seeing a place before you visit it.
+              Below them, other things I&apos;ve shipped.
+            </p>
+          </Reveal>
+        </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-500/10 dark:bg-primary-400/10 text-primary-600 dark:text-primary-400 text-xs font-bold uppercase tracking-widest mb-4 border border-primary-500/20">
-            <FiLayers className="text-sm" />
-            <span>Case Studies & Systems</span>
-          </div>
+        {featuredProjects.map((project) => (
+          <CaseStudy key={project.id} project={project} />
+        ))}
 
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 text-gray-900 dark:text-white tracking-tight">
-            Featured <span className="bg-gradient-to-r from-primary-600 to-amber-500 bg-clip-text text-transparent">Work & Live Apps</span>
-          </h2>
+        <div className="section-grid mt-8 border-t border-line pt-16 lg:pt-24">
+          <SectionHeader
+            as="h3"
+            title="More projects"
+            caption="AI tools, 3D experiments and client work, each one live or open source."
+          />
 
-          <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            A curated portfolio of production-grade full-stack applications, active live platforms, and high-performance backend systems.
-          </p>
-        </motion.div>
-
-        {/* Featured Flagship Project Banner */}
-        {showFeaturedSection && featuredProject && (
-          <div className="mb-20">
-            <div className="flex items-center gap-2 mb-6">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <h3 className="text-sm font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
-                Flagship Active Project
-              </h3>
-            </div>
-            <FeaturedProject project={featuredProject} />
-          </div>
-        )}
-
-        {/* Filters & Search Toolbar */}
-        <motion.div 
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex flex-col md:flex-row items-center justify-between gap-4 mb-12 bg-white/70 dark:bg-[#121218]/80 backdrop-blur-xl p-3 sm:p-4 rounded-2xl border border-gray-200/80 dark:border-gray-800/80 shadow-md"
-        >
-          {/* Category Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
-            {categories.map((cat) => {
-              const count = cat === 'All' 
-                ? projects.length 
-                : projects.filter(p => p.category === cat).length;
-
-              const isActive = activeCategory === cat;
-
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 whitespace-nowrap flex items-center gap-2 ${
-                    isActive
-                      ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/25 scale-[1.02]'
-                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5'
-                  }`}
-                >
-                  <span>{cat}</span>
-                  <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
-                    isActive
-                      ? 'bg-white/20 text-white'
-                      : 'bg-gray-200 dark:bg-gray-800 text-gray-500 dark:text-gray-400'
-                  }`}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Keyword Search Input */}
-          <div className="relative w-full md:w-72">
-            <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-base" />
-            <input
-              type="text"
-              placeholder="Search by title or tech..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-9 py-2 bg-gray-100/80 dark:bg-white/5 rounded-xl text-xs sm:text-sm text-gray-900 dark:text-white placeholder-gray-400 border border-transparent focus:border-primary-500/50 focus:bg-white dark:focus:bg-[#181820] outline-none transition-all"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-white"
-              >
-                <FiX className="text-sm" />
-              </button>
-            )}
-          </div>
-        </motion.div>
-
-        {/* Regular Projects Grid */}
-        <AnimatePresence mode="wait">
-          {gridProjects.length > 0 ? (
-            <motion.div
-              key={activeCategory + searchQuery}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-            >
-              {gridProjects.map((project, index) => (
-                <ProjectCard key={project.id || index} project={project} index={index} />
+          <div className="lg:col-span-8">
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2">
+              {withImage.map((project, i) => (
+                <ProjectTile key={project.id} project={project} index={i} />
               ))}
-            </motion.div>
-          ) : (
-            /* Empty State */
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="text-center py-20 bg-white/40 dark:bg-[#121218]/40 rounded-3xl border border-dashed border-gray-300 dark:border-gray-800"
-            >
-              <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gray-100 dark:bg-white/5 flex items-center justify-center text-gray-400">
-                <FiCode className="text-3xl" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                No Projects Found
-              </h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400 max-w-sm mx-auto mb-6">
-                No projects matched "{searchQuery}" in category "{activeCategory}". Try clearing your filters.
-              </p>
-              <button
-                onClick={() => {
-                  setActiveCategory('All');
-                  setSearchQuery('');
-                }}
-                className="px-5 py-2.5 bg-primary-600 hover:bg-primary-500 text-white rounded-xl text-xs font-semibold transition-all shadow-md"
-              >
-                Reset All Filters
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </ul>
 
-        {/* GitHub Showcase Link */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          viewport={{ once: true }}
-          className="text-center mt-20"
-        >
-          <a
-            href="https://github.com/Usmankhalid20?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center px-8 py-4 bg-white dark:bg-[#14141c] border-2 border-gray-200 dark:border-gray-800/80 text-gray-900 dark:text-white font-bold text-sm sm:text-base rounded-2xl hover:border-primary-500 dark:hover:border-primary-500 hover:shadow-xl hover:shadow-primary-500/10 transition-all duration-300 group"
-          >
-            <FiGithub className="mr-3 text-xl group-hover:scale-110 text-gray-700 dark:text-gray-300 group-hover:text-primary-500 transition-all" />
-            <span>Explore All Open-Source Repositories</span>
-          </a>
-        </motion.div>
+            <ul className="mt-14 grid grid-cols-1 gap-8 border-t border-line pt-10 sm:grid-cols-2">
+              {textOnly.map((project, i) => (
+                <Reveal as="li" key={project.id} delay={i * 0.08}>
+                  <a
+                    href={project.code}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block rounded-2xl border border-line p-6 transition-colors hover:border-ink/30 hover:bg-raised"
+                  >
+                    <span className="flex items-center justify-between gap-4">
+                      <span className="text-[1.25rem] font-semibold tracking-[-0.015em] text-ink">
+                        {project.title}
+                      </span>
+                      <FiGithub size={17} className="shrink-0 text-muted transition-colors group-hover:text-ink" aria-hidden="true" />
+                    </span>
+                    <span className="mt-2 block text-muted">{project.summary}</span>
+                    <span className="mt-4 block text-[0.875rem] text-muted">{project.stack.join(', ')}</span>
+                  </a>
+                </Reveal>
+              ))}
+            </ul>
+
+            <Reveal className="mt-10">
+              <p className="text-muted">
+                Smaller experiments and earlier practice projects are on{' '}
+                <a
+                  href="https://github.com/Usmankhalid20?tab=repositories"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
+                >
+                  GitHub
+                </a>
+                .
+              </p>
+            </Reveal>
+          </div>
+        </div>
       </div>
     </section>
+  );
+}
+
+function ProjectTile({ project, index }) {
+  return (
+    <motion.li
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+      transition={{ staggerChildren: 0.08, delayChildren: (index % 2) * 0.12 }}
+      className="group"
+    >
+      <a
+        href={project.live}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Live site: ${project.title}`}
+        className="block"
+      >
+        {/* Image is uncovered from the bottom, then settles from a slight zoom */}
+        <motion.div
+          variants={{ hidden: { clipPath: 'inset(100% 0% 0% 0%)' }, shown: { clipPath: 'inset(0% 0% 0% 0%)' } }}
+          transition={{ duration: 1, ease }}
+          className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-raised"
+        >
+          <motion.img
+            variants={{ hidden: { scale: 1.15 }, shown: { scale: 1 } }}
+            transition={{ duration: 1.3, ease }}
+            src={project.image}
+            alt={project.imageAlt}
+            loading="lazy"
+            width={1200}
+            height={750}
+            className="h-full w-full object-cover object-top"
+          />
+          <span className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/10" aria-hidden="true" />
+          <span className="absolute right-4 top-4 grid h-10 w-10 translate-y-2 place-items-center rounded-full border border-white/30 bg-white/20 text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            <FiArrowUpRight size={18} aria-hidden="true" />
+          </span>
+        </motion.div>
+      </a>
+
+      <motion.div
+        variants={{ hidden: { opacity: 0, y: 16 }, shown: { opacity: 1, y: 0 } }}
+        transition={{ duration: 0.7, ease }}
+        className="mt-5"
+      >
+        <h4 className="text-[1.25rem] font-semibold tracking-[-0.015em] text-ink">{project.title}</h4>
+        <p className="mt-1.5 text-muted">{project.summary}</p>
+        <p className="mt-3 text-[0.875rem] text-muted">{project.stack.join(', ')}</p>
+        <div className="mt-4">
+          <div className="flex items-center gap-5 text-[0.9375rem] font-medium">
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-accent"
+              aria-label={`Live site: ${project.title}`}
+            >
+              <span className="link-underline">Live</span>
+              <FiArrowUpRight size={15} className="nudge" aria-hidden="true" />
+            </a>
+            <a
+              href={project.code}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-ink"
+              aria-label={`Source code: ${project.title}`}
+            >
+              <FiGithub size={15} aria-hidden="true" />
+              <span className="link-underline">Code</span>
+            </a>
+          </div>
+        </div>
+      </motion.div>
+    </motion.li>
   );
 }
