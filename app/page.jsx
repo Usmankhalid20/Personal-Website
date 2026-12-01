@@ -1,8 +1,7 @@
 import HomeHero from '../src/features/home/Home';
+import Work from '../src/features/projects/Work';
 import About from '../src/features/about/About';
 import ExperienceSection from '../src/features/experience/ExperienceSection';
-import Work from '../src/features/projects/Work';
-import Skills from '../src/features/skills/Skills';
 import Contact from '../src/features/contact/Contact';
 
 export default function Page() {
@@ -12,7 +11,6 @@ export default function Page() {
       <Work />
       <About />
       <ExperienceSection />
-      <Skills />
       <Contact />
     </main>
   );

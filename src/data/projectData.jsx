@@ -1,203 +1,93 @@
-"use client";
+// Portfolio content. `featured` projects get the large case-study treatment
+// (in this order); the rest render as a compact list below them.
 
-// `flagship: true` projects render as large featured case studies (in this order).
-// Everything else renders in the filterable grid below them.
-const projects = [
+export const featuredProjects = [
   {
     id: 'viewspace-360',
-    title: 'ViewSpace — 360° Virtual Tour Engine',
-    subtitle: 'Clean-room, Matterport-inspired 3D tour platform',
-    description: 'An independent virtual tour engine built from scratch with Three.js. Walk through a two-floor apartment in 360°, switch to a 3D dollhouse view, follow a live 2D floor plan, and open 3D-anchored hotspots. Behind it is a multi-tenant platform: property dashboard, direct uploads, background processing jobs, a tour editor and embeddable published tours.',
-    technologies: ['Next.js', 'React', 'TypeScript', 'Three.js', 'WebGL', 'PostgreSQL', 'Redis', 'Tailwind CSS'],
-    github: 'https://github.com/Usmankhalid20/360-Virtual-Apartment',
-    demo: 'https://360-virtual-apartment.vercel.app',
+    title: 'ViewSpace',
+    summary: 'A 360° virtual tour engine, built from scratch.',
+    description:
+      'Walk through a two-floor apartment in 360°, step between rooms, switch to a 3D dollhouse of the whole space and follow your position on a live floor plan. Behind the tour is a platform for agencies: upload panoramas, edit tours and publish them to embed on any site.',
+    points: [
+      'Panorama viewer with smooth crossfades and a GPU texture cache',
+      'Room-to-room navigation across floors, plus a 3D dollhouse view',
+      'Multi-tenant dashboard, tour editor and embeddable published tours',
+    ],
+    role: 'Design and development',
+    stack: ['Next.js', 'TypeScript', 'Three.js', 'PostgreSQL', 'Redis'],
     image: '/img/viewspace-360.webp',
-    featured: true,
-    flagship: true,
-    status: 'Live & Active',
-    statusColor: 'green',
-    category: '3D & Interactive UI',
-    highlights: [
-      '360° panorama viewer with crossfades and GPU texture cache',
-      'Graph-based first-person navigation across floors',
-      '3D dollhouse view synced with a live 2D floor plan',
-      'Multi-tenant dashboard, tour editor and embeddable tours'
-    ]
+    imageAlt: 'ViewSpace tour of a living room with a city view at dusk, floor plan in the corner',
+    live: 'https://360-virtual-apartment.vercel.app',
+    liveLabel: 'Open the live tour',
+    code: 'https://github.com/Usmankhalid20/360-Virtual-Apartment',
   },
   {
-    id: 'gry-group-real-estate',
-    title: 'GRY Group — Real Estate Platform',
-    subtitle: 'Design & development of a 360° property platform',
-    description: 'Designed and built the website for GRY Group, a Pakistan-based real estate company serving buyers at home and overseas. Visitors search listings, walk properties in 360° and book a WhatsApp call from the tour. Built as a multi-tenant platform with separate agency and platform admin areas.',
-    technologies: ['Next.js', 'React', 'TypeScript', 'Prisma', 'PostgreSQL', 'Tailwind CSS'],
-    github: 'https://github.com/Usmankhalid20/EstateVista',
-    demo: 'https://estate-vista-gamma.vercel.app',
+    id: 'gry-group',
+    title: 'GRY Group',
+    summary: 'A real estate platform for buyers in Pakistan and overseas.',
+    description:
+      'GRY Group sells property to buyers at home and abroad. The site lets them search listings, walk each property in 360° and book a WhatsApp call while the tour is on screen. Agencies manage their own listings, and the platform team manages the agencies.',
+    points: [
+      'Listing search by type, bedrooms, sale or rent',
+      '360° walkthroughs embedded on each listing',
+      'Separate agency admin and platform admin areas',
+    ],
+    role: 'Design and development for GRY Group',
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Tailwind CSS'],
     image: '/img/gry-group.webp',
-    featured: true,
-    flagship: true,
-    status: 'Live & Active',
-    statusColor: 'green',
-    category: 'Full Stack & Enterprise',
-    highlights: [
-      'Property search by type, beds, sale or rent',
-      'Embedded 360° walkthroughs per listing',
-      'WhatsApp call booking for overseas buyers',
-      'Agency admin and platform super-admin roles'
-    ]
+    imageAlt: 'GRY Group homepage with a modern white villa and the headline “Tour it from anywhere”',
+    live: 'https://estate-vista-gamma.vercel.app',
+    liveLabel: 'Visit the site',
+    code: 'https://github.com/Usmankhalid20/EstateVista',
+  },
+];
+
+export const otherProjects = [
+  {
+    id: 'tissot-3d',
+    title: 'TISSOT PRX 3D',
+    summary: 'A scroll-driven 3D product page with an exploded view of the watch movement.',
+    stack: ['React', 'Three.js', 'WebGL'],
+    live: 'https://tissot-gamma.vercel.app',
+    code: 'https://github.com/Usmankhalid20/3D-websie',
   },
   {
-    id: 'ai-trending-prompts',
-    title: 'AI Trending Prompts Platform',
-    subtitle: 'Next-Gen AI Prompt Gallery & Marketplace',
-    description: 'A production-grade full-stack AI prompt gallery platform built with Next.js 16 App Router and React 19. Features custom Cloudinary upload streams, high-performance Redis caching layer, cookie-based JWT admin dashboard, prompt search & filtering, and a photography light-table visual identity.',
-    technologies: ['Next.js', 'React', 'TypeScript', 'Node.js', 'MongoDB', 'Redis', 'Tailwind CSS', 'Cloudinary', 'Docker'],
-    github: 'https://github.com/Usmankhalid20/trending-Prompt-',
-    demo: 'https://trending-prompt-six.vercel.app',
-    image: '/img/trending ai.png',
-    featured: true,
-    status: 'Live & Active',
-    statusColor: 'green',
-    category: 'Full Stack & AI',
-    highlights: [
-      'Next.js 16 App Router & React 19',
-      'Redis Caching & High Throughput',
-      'Cloudinary Stream Uploads',
-      'JWT Protected Admin Portal'
-    ]
+    id: 'trending-prompts',
+    title: 'Trending Prompts',
+    summary: 'An AI prompt gallery with search, an admin upload portal and Redis caching.',
+    stack: ['Next.js', 'MongoDB', 'Redis', 'Cloudinary'],
+    live: 'https://trending-prompt-six.vercel.app',
+    code: 'https://github.com/Usmankhalid20/trending-Prompt-',
   },
   {
     id: 'kitchen-hearth',
-    title: 'Kitchen Hearth - AI Recipe Assistant',
-    subtitle: 'Instant AI Recipe Generation & Smart Kitchen Suite',
-    description: 'Next-generation culinary platform turning fridge ingredients into restaurant-quality recipes. Features instant AI recipe generation, dynamic ingredient inputs, step-by-step cooking instructions, nutritional breakdowns, and interactive meal planning.',
-    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'AI API'],
-    github: 'https://github.com/Usmankhalid20/Frontend-kitchen-hearth',
-    demo: 'https://kitchen-hearth.vercel.app/',
-    image: '/img/recipe.png',
-    featured: true,
-    status: 'Live & Active',
-    statusColor: 'green',
-    category: 'Full Stack & AI',
-    highlights: [
-      'Ingredient-to-Recipe AI Generator',
-      'Step-by-Step Interactive Guides',
-      'Nutritional & Meal Breakdown',
-      'Sleek Modern Culinary Design'
-    ]
+    title: 'Kitchen Hearth',
+    summary: 'Turns the ingredients you have into step-by-step recipes with AI.',
+    stack: ['Next.js', 'Node.js', 'Express'],
+    live: 'https://kitchen-hearth.vercel.app',
+    code: 'https://github.com/Usmankhalid20/Frontend-kitchen-hearth',
   },
   {
-    id: 'bpo-leads-management',
-    title: 'Medicare Quote Experts & Lead Portal',
-    subtitle: 'Compliant Lead Capture & Plan Comparison Suite',
-    description: 'Production-ready Medicare quote request and lead capture management portal for BPO call centers. Features dynamic quote forms, real-time input validation, compliance disclosures, insurance provider comparison, and enterprise CRM/lead routing integration.',
-    technologies: ['React', 'Next.js', 'Node.js', 'Express', 'Tailwind CSS', 'MongoDB'],
-    github: 'https://github.com/Usmankhalid20/BPO-Leads-Management',
-    demo: 'https://bpo-leads-management.vercel.app',
-    image: '/img/BPO.png',
-    featured: true,
-    status: 'Live & Active',
-    statusColor: 'green',
-    category: 'Full Stack & Enterprise',
-    highlights: [
-      'Compliant Medicare Lead Capture',
-      'Real-Time Dynamic Form Validation',
-      'Plan Comparison & FAQ Accordion',
-      'Enterprise Lead Pipeline Integration'
-    ]
+    id: 'devlearn',
+    title: 'DevLearn',
+    summary: 'A learning tracker with a web app, an Express API and an Expo mobile app.',
+    stack: ['Next.js', 'Express', 'PostgreSQL', 'React Native'],
+    code: 'https://github.com/Usmankhalid20/DevLearn',
   },
   {
-    id: 'tissot-gamma-3d',
-    title: 'TISSOT PRX Powermatic 80 - 3D Experience',
-    subtitle: 'Interactive 3D Horology & Mechanical Engineering',
-    description: 'High-precision interactive 3D product showcase for the TISSOT PRX Powermatic 80 timepiece. Features exploded mechanical assembly visualization, interactive component inspection (gear train, balance spring, escapement), custom WebGL shaders, and smooth dark-mode scroll animations.',
-    technologies: ['React', 'Three.js', 'WebGL', 'Framer Motion', 'Tailwind CSS', 'JavaScript'],
-    github: 'https://github.com/Usmankhalid20/3D-websie',
-    demo: 'https://tissot-gamma.vercel.app/',
-    image: '/img/3d website .png',
-    featured: true,
-    status: 'Live & Active',
-    statusColor: 'green',
-    category: '3D & Interactive UI',
-    highlights: [
-      'Exploded Mechanical 3D Watch View',
-      'Interactive Gear Train Inspection',
-      'Custom WebGL & Shader Effects',
-      'Cinematic Dark Mode Visuals'
-    ]
+    id: 'nextbiz',
+    title: 'NextBiz Directory',
+    summary: 'A business directory with map view, search and an admin dashboard with audit logs.',
+    stack: ['Next.js', 'MongoDB', 'Leaflet'],
+    live: 'https://next-biz-directory.vercel.app',
+    code: 'https://github.com/Usmankhalid20/NextBiz-Directory-',
   },
   {
-    id: 'note-app-mern',
-    title: 'MERN Note Vault',
-    subtitle: 'Full-Stack Note Management System',
-    description: 'A comprehensive note-taking application built with the MERN stack. Features drag-and-drop note organization, JWT user authentication, MongoDB document storage, and responsive dark/light modes.',
-    technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'Tailwind CSS'],
-    github: 'https://github.com/Usmankhalid20/Note-APP-MERN-Stack',
-    demo: 'https://github.com/Usmankhalid20/Note-APP-MERN-Stack',
-    image: '/img/noteApp.PNG',
-    featured: false,
-    status: 'Completed',
-    statusColor: 'blue',
-    category: 'Full Stack',
-    highlights: [
-      'Drag-and-Drop Card Layout',
-      'JWT Authentication',
-      'MongoDB Document Store'
-    ]
+    id: 'medicare-portal',
+    title: 'Medicare quote portal',
+    summary: 'Quote requests, lead capture and plan comparison for a Medicare call centre.',
+    stack: ['Next.js', 'Node.js', 'MongoDB'],
+    live: 'https://bpo-leads-management.vercel.app',
+    code: 'https://github.com/Usmankhalid20/BPO-Leads-Management',
   },
-  {
-    id: 'crud-operations-engine',
-    title: 'RESTful CRUD Engine',
-    subtitle: 'High-Performance Data Operations Demo',
-    description: 'A robust demonstration of CRUD operations engineered with a React client interface, Express REST backend architecture, and MongoDB data validation pipelines.',
-    technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS'],
-    github: 'https://github.com/Usmankhalid20/Crud-Operation',
-    demo: 'https://github.com/Usmankhalid20/Crud-Operation',
-    image: '/img/crudOperation.PNG',
-    featured: false,
-    status: 'Completed',
-    statusColor: 'gray',
-    category: 'Full Stack',
-    highlights: [
-      'Validated REST Endpoints',
-      'Express & Mongoose Schema'
-    ]
-  },
-  {
-    id: 'netflix-clone',
-    title: 'StreamFlix Cinema UI',
-    subtitle: 'Pixel-Perfect Streaming Web App',
-    description: 'Responsive frontend clone of modern streaming web apps, featuring hero movie banners, dynamic media catalog carousels, and smooth micro-interactions.',
-    technologies: ['JavaScript', 'HTML', 'CSS', 'React'],
-    github: 'https://github.com/Usmankhalid20/Netflix-Clone',
-    demo: 'https://github.com/Usmankhalid20/Netflix-Clone',
-    image: '/img/netifix.PNG',
-    featured: false,
-    status: 'Completed',
-    statusColor: 'gray',
-    category: 'Frontend',
-    highlights: [
-      'Responsive Grid Layouts',
-      'Custom Video Player Styling'
-    ]
-  },
-  {
-    id: 'multi-function-suite',
-    title: 'Multi-Utility Productivity Suite',
-    subtitle: 'All-In-One Web Tool Collection',
-    description: 'Unified web productivity application bundling weather widgets, interactive calculators, and active task management into a single cohesive interface.',
-    technologies: ['React', 'JavaScript', 'CSS', 'API Integration'],
-    github: 'https://github.com/Usmankhalid20/Multi-Function-Website',
-    demo: 'https://github.com/Usmankhalid20/Multi-Function-Website',
-    image: '/img/fullWebsite.PNG',
-    featured: false,
-    status: 'Completed',
-    statusColor: 'gray',
-    category: 'Web Application',
-    highlights: [
-      'Live Weather API Sync',
-      'Interactive Tooling Dashboard'
-    ]
-  }
 ];
-
-export default projects;

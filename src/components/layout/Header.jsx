@@ -1,116 +1,91 @@
 "use client";
-import { useState, useEffect } from 'react';
-import { Link as ScrollLink } from 'react-scroll';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { FaBars, FaTimes } from 'react-icons/fa';
+import { FiMenu, FiX } from 'react-icons/fi';
 import DarkModeToggle from '../ui/DarkModeToggle';
+
+const navLinks = [
+  { name: 'Work', href: '#work' },
+  { name: 'About', href: '#about' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Contact', href: '#contact' },
+];
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const isHomePage = pathname === '/';
+  const base = pathname === '/' ? '' : '/';
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', to: 'home' },
-    { name: 'Work', to: 'work' },
-    { name: 'About', to: 'about' },
-    { name: 'Experience', to: 'experience' },
-    { name: 'Skills', to: 'skills' },
-    { name: 'Contact', to: 'contact' },
-  ];
+  // Frosted glass only once content scrolls underneath it
+  const glass = scrolled || isOpen;
 
   return (
-    <header 
-      className={`fixed w-full top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white/80 dark:bg-black/80 backdrop-blur-md shadow-lg' : 'bg-transparent'
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        glass
+          ? 'border-b border-line/70 bg-paper/75 backdrop-blur-xl backdrop-saturate-150'
+          : 'border-b border-transparent'
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-6 sm:px-12 h-20 flex items-center justify-between">
-        <Link 
-          href="/" 
-          className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-accent"
-        >
-          Usman
+      <nav className="shell flex h-16 items-center justify-between" aria-label="Main">
+        <Link href="/" className="text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink">
+          Usman Khalid
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
-          {isHomePage ? (
-            navLinks.map((link) => (
-              <ScrollLink
-                key={link.name}
-                to={link.to}
-                smooth={true}
-                duration={500}
-                className="text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 font-medium cursor-pointer transition-colors"
-              >
-                {link.name}
-              </ScrollLink>
-            ))
-          ) : (
-            <Link
-              href="/"
-              className="text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 font-medium cursor-pointer transition-colors"
+        <div className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={`${base}${link.href}`}
+              className="link-underline text-[0.9375rem] text-muted transition-colors hover:text-ink"
             >
-              Home
-            </Link>
-          )}
-          
-          {/* Dark Mode Toggle - Desktop */}
+              {link.name}
+            </a>
+          ))}
           <DarkModeToggle />
         </div>
 
-        {/* Mobile Right Side - Dark Mode Toggle + Menu Button */}
-        <div className="md:hidden flex items-center gap-4">
+        <div className="flex items-center gap-1 md:hidden">
           <DarkModeToggle />
-          <button 
-            className="text-2xl text-gray-800 dark:text-white"
-            onClick={() => setIsOpen(!isOpen)}
+          <button
+            type="button"
+            className="grid h-9 w-9 place-items-center rounded-full text-ink"
+            onClick={() => setIsOpen((v) => !v)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
           >
-            {isOpen ? <FaTimes /> : <FaBars />}
+            {isOpen ? <FiX size={20} /> : <FiMenu size={20} />}
           </button>
         </div>
-
-        {/* Mobile Menu */}
-        {isOpen && (
-          <div className="absolute top-20 left-0 w-full bg-white dark:bg-black border-t border-gray-100 dark:border-gray-800 shadow-xl md:hidden">
-            <div className="flex flex-col p-6 gap-4">
-              {isHomePage ? (
-                navLinks.map((link) => (
-                  <ScrollLink
-                    key={link.name}
-                    to={link.to}
-                    smooth={true}
-                    duration={500}
-                    onClick={() => setIsOpen(false)}
-                    className="text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 font-medium cursor-pointer transition-colors"
-                  >
-                    {link.name}
-                  </ScrollLink>
-                ))
-              ) : (
-                <Link
-                  href="/"
-                  onClick={() => setIsOpen(false)}
-                  className="text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 font-medium cursor-pointer transition-colors"
-                >
-                  Home
-                </Link>
-              )}
-            </div>
-          </div>
-        )}
       </nav>
+
+      {isOpen && (
+        <div id="mobile-menu" className="shell pb-6 md:hidden">
+          <ul className="flex flex-col">
+            {navLinks.map((link) => (
+              <li key={link.name} className="border-t border-line">
+                <a
+                  href={`${base}${link.href}`}
+                  onClick={() => setIsOpen(false)}
+                  className="block py-4 text-xl font-medium text-ink"
+                >
+                  {link.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </header>
   );
 }

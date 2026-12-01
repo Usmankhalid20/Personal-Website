@@ -1,27 +1,31 @@
-"use client";
-import { motion } from 'framer-motion';
-import ExperienceTimeline from './ExperienceTimeline';
 import { experienceData } from '../../data/experienceData';
 
 export default function ExperienceSection() {
-  return (
-    <section id="experience" className="py-24 px-6 sm:px-12 bg-gray-50 dark:bg-[#0a0a0a]">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Professional <span className="text-primary-600 dark:text-primary-400">Experience</span>
-          </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400">
-            My journey and contributions in software development.
-          </p>
-        </motion.div>
+  // Newest role first
+  const roles = [...experienceData].reverse();
 
-        <ExperienceTimeline data={experienceData} />
+  return (
+    <section id="experience" className="border-t border-line py-20 lg:py-28">
+      <div className="shell section-grid">
+        <h2 className="section-title">Experience</h2>
+
+        <ol className="lg:col-span-7 lg:col-start-6">
+          {roles.map((item) => (
+            <li
+              key={item.id}
+              className="grid grid-cols-1 gap-x-8 gap-y-1 border-b border-line py-8 first:pt-0 sm:grid-cols-[11rem_1fr]"
+            >
+              <p className="text-[0.9375rem] text-muted">{item.period}</p>
+              <div>
+                <h3 className="text-[1.3125rem] font-semibold tracking-[-0.015em] text-ink">
+                  {item.role}
+                </h3>
+                <p className="text-ink">{item.company}</p>
+                <p className="mt-3 max-w-[56ch] text-muted">{item.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
