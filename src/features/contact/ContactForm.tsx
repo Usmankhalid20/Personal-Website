@@ -104,9 +104,11 @@ export function ContactForm() {
     }
   };
 
+  // Boxed fields on the raised surface, so each one reads as an input in both
+  // themes; autofill keeps the same colours instead of the browser's own.
   const field =
-    'w-full border-0 border-b border-line bg-transparent px-0 py-3 text-[1.125rem] text-ink placeholder:text-muted/60 transition-colors focus:border-ink focus:outline-none focus-visible:outline-none disabled:opacity-60';
-  const label = 'type-label block text-muted';
+    'mt-3 w-full rounded-none border border-ink/20 bg-raised px-4 py-3.5 text-[1.0625rem] text-ink caret-ink placeholder:text-muted transition-colors hover:border-ink/40 focus:border-ink focus:outline-none focus-visible:outline-none disabled:opacity-60 autofill:shadow-[inset_0_0_0_100px_var(--raised)] autofill:[-webkit-text-fill-color:var(--ink)]';
+  const label = 'type-label block text-ink';
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-8">

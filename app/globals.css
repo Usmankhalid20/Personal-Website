@@ -3,8 +3,8 @@
 
 /*
  * Design tokens. Components only use the semantic names below, so the theme
- * is swapped in one place. Dark is the default (set before paint in
- * app/layout.tsx); light remains available from the header toggle.
+ * is swapped in one place. Light is the default; dark is applied before
+ * paint in app/layout.tsx when chosen from the header toggle.
  */
 :root {
   --paper: #efeee9;   /* off-white page */

@@ -44,17 +44,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
-    { media: '(prefers-color-scheme: light)', color: '#efeee9' },
-  ],
+  themeColor: '#efeee9',
 };
 
-// Dark by default; a saved choice from the header toggle wins. Runs before paint.
+// Light by default; dark only when chosen with the header toggle. Runs before paint.
 const themeScript = `(() => {
   try {
-    if (localStorage.getItem('darkMode') !== 'false') document.documentElement.classList.add('dark');
-  } catch (e) { document.documentElement.classList.add('dark'); }
+    if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+  } catch (e) {}
 })();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

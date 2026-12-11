@@ -41,9 +41,8 @@ export default function Header() {
       )}
     >
       <nav className="shell flex h-16 items-center justify-between gap-6" aria-label="Main">
-        <Link href="/" className="flex items-baseline gap-3 text-ink" aria-label={`${site.name}, home`}>
-          <span className="text-[1.0625rem] font-semibold tracking-[-0.02em]">{site.name}</span>
-          <span className="type-label hidden text-muted xl:inline">{site.role}</span>
+        <Link href="/" className="text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink" aria-label={`${site.name}, home`}>
+          {site.name}
         </Link>
 
         <ul className="hidden items-center gap-7 lg:flex">
