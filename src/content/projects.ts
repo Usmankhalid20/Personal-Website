@@ -266,7 +266,7 @@ export const projects: Project[] = [
     // CONFIRM(usman): project dates and live URL
     period: 'Freelance',
     category: 'WordPress',
-    role: 'Freelance WordPress developer',
+    role: 'Freelance full-stack developer',
     stack: ['WordPress', 'PHP', 'CSS3', 'Responsive design'],
     description:
       'Case study: a responsive WordPress website for Array Design And Development, with custom layouts and project showcases, built by freelance developer Usman Khalid.',

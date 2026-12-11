@@ -14,7 +14,7 @@ export type Site = {
   statement: string;
   /** One-paragraph professional summary (About, metadata, JSON-LD). */
   summary: string;
-  location: { area: string; city: string; country: string; countryCode: string };
+  location: { area: string; city: string; country: string; countryCode: string; coordinates: string };
   timezone: string;
   url: string;
   email: string;
@@ -23,6 +23,10 @@ export type Site = {
   /** What the hero says I'm doing right now. */
   now: string;
   portrait: Asset;
+  /** Background-removed portrait for the desktop hero, on plain black. */
+  heroPortrait: Asset;
+  /** Three short facts beside the hero portrait. */
+  highlights: Fact[];
   resume: { href: string; filename: string };
   socials: Link[];
   nav: Link[];
@@ -106,7 +110,7 @@ export type Role = {
   period: string;
   /** ISO start date (YYYY-MM) — used for ordering. */
   start: string;
-  type: 'Full-time' | 'Freelance' | 'Contract';
+  type: 'Full-time' | 'Freelance' | 'Contract' | 'Remote partnership';
   summary: string;
   highlights: string[];
   stack: string[];

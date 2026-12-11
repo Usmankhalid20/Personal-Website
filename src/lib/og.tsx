@@ -24,7 +24,7 @@ export function renderOg({ eyebrow, title, subtitle }: { eyebrow: string; title:
           <div key={w} style={ring(w)} />
         ))}
         <div style={{ position: 'absolute', top: 315, left: 640, width: 520, height: 1, background: 'rgba(237,236,231,0.22)' }} />
-        <div style={{ position: 'absolute', top: 232, left: 818, width: 12, height: 12, borderRadius: 6, background: '#8dbfae' }} />
+        <div style={{ position: 'absolute', top: 232, left: 818, width: 12, height: 12, borderRadius: 6, background: '#ffffff' }} />
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%' }}>
           <div style={{ display: 'flex', fontSize: 22, color: muted, letterSpacing: 2, textTransform: 'uppercase' }}>{eyebrow}</div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>

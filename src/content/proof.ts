@@ -4,7 +4,7 @@ import { projects } from './projects';
 /** Verifiable facts shown in the Proof section. */
 export const facts: Fact[] = [
   { value: '1 month', label: 'From intern to Junior MERN Stack Developer at Tech Solution Pro' },
-  { value: '1+ year', label: 'Shipping production code on client and team projects' },
+  { value: '2.5+ years', label: 'Freelancing as a full-stack developer, alongside in-house roles' },
   { value: '5', label: 'Microservice modules built for one e-commerce platform — products, cart, checkout, orders, reviews' },
   {
     value: String(projects.filter((p) => p.links.live).length),

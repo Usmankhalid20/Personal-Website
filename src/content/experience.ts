@@ -3,17 +3,17 @@ import type { Education, Role } from './types';
 /** Rendered newest first (by `start`). Entries with `draft: true` are hidden. */
 export const roles: Role[] = [
   {
-    // CONFIRM(usman): earlier portfolio copy listed this role (Jul 2026 – Present). Set draft: false once confirmed.
     id: 'asksunnah-ai',
-    title: 'MERN Stack Developer',
+    title: 'Full-stack Developer',
     company: 'AskSunnah AI',
+    location: 'Remote',
     period: 'Jul 2026 – Present',
     start: '2026-07',
-    type: 'Full-time',
-    summary: 'Full-stack features for an AI product.',
+    type: 'Remote partnership',
+    summary:
+      'Working remotely, in partnership with the AskSunnah AI team, on full-stack features for their AI product.',
     highlights: [],
     stack: ['MongoDB', 'Express', 'React', 'Node.js'],
-    draft: true,
   },
   {
     id: 'tech-solution-pro',
@@ -35,21 +35,21 @@ export const roles: Role[] = [
     stack: ['React', 'Redux Toolkit', 'Node.js', 'Express', 'MongoDB', 'Mongoose'],
   },
   {
-    // CONFIRM(usman): dates for this engagement
-    id: 'array-design',
-    title: 'WordPress Developer',
-    company: 'Array Design And Development',
-    period: 'Freelance',
-    start: '2025-01',
+    // CONFIRM(usman): exact start month — 2.5+ years of freelancing puts it around mid-2024.
+    id: 'freelance',
+    title: 'Full-stack Developer',
+    company: 'Freelance',
+    period: '2024 – Present',
+    start: '2024-06',
     type: 'Freelance',
     summary:
-      'Designed and built a responsive WordPress site with custom layouts and project showcases for a design and development studio.',
+      'Two and a half years building tailored web applications for clients — interface, API, data and deployment — alongside my in-house roles.',
     highlights: [
-      'Customised pages, navigation and content to match the brand identity',
-      'Built project showcase layouts the team can extend',
-      'Optimised for desktop, tablet and mobile',
+      'Full-stack web apps on MERN and Next.js, scoped and delivered end to end',
+      'Array Design And Development: a responsive site with custom layouts and project showcases, matched to their brand',
+      'Responsive builds tested across desktop, tablet and mobile',
     ],
-    stack: ['WordPress', 'CSS3', 'Responsive design'],
+    stack: ['React', 'Next.js', 'Node.js', 'MongoDB', 'WordPress'],
   },
 ];
 
