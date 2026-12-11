@@ -2,32 +2,33 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Design tokens — "concrete & patina"
- * One cool neutral base, one accent. Colours are CSS variables so dark mode
- * swaps them in one place; components only use the semantic names below.
+ * Design tokens. Components only use the semantic names below, so the theme
+ * is swapped in one place. Dark is the default (set before paint in
+ * app/layout.tsx); light remains available from the header toggle.
  */
 :root {
-  --paper: #efefec;   /* concrete: page background */
-  --raised: #f8f8f6;  /* plaster: frames, form fields */
-  --ink: #1b1d1f;     /* graphite: primary text */
-  --muted: #5e6469;   /* slate: secondary text */
-  --line: #d6d7d2;    /* seam: hairlines */
-  --accent: #2e5e52;  /* patina: links, focus, primary action */
+  --paper: #efeee9;   /* off-white page */
+  --raised: #f7f6f2;  /* frames, fields */
+  --ink: #0d0d0d;     /* primary text — 18.1:1 on paper */
+  --muted: #5c5c57;   /* secondary text — 6.2:1 on paper */
+  --line: #d6d5ce;    /* hairlines */
+  --accent: #2e5e52;  /* patina: focus, live states, primary action */
   --accent-ink: #f3f5f2;
 }
 
 .dark {
-  --paper: #16191c;
-  --raised: #1e2226;
-  --ink: #e7e8e4;
-  --muted: #9aa0a5;
-  --line: #2c3136;
-  --accent: #8dbfae;
-  --accent-ink: #12211d;
+  --paper: #0a0a0a;   /* near-black */
+  --raised: #141414;
+  --ink: #edece7;     /* 17.4:1 on paper */
+  --muted: #92918b;   /* 6.4:1 on paper */
+  --line: #242423;
+  --accent: #8dbfae;  /* 10.6:1 on paper */
+  --accent-ink: #0c1a16;
 }
 
 @theme inline {
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
   --color-paper: var(--paper);
   --color-raised: var(--raised);
@@ -39,12 +40,27 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--paper);
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+/* Lenis owns smooth scrolling when it runs; keep native behaviour otherwise. */
+html:not(.lenis) {
+  scroll-behavior: smooth;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not(.lenis) {
     scroll-behavior: auto;
   }
 }
@@ -55,15 +71,14 @@ body {
   font-family: var(--font-sans);
   font-size: 1.0625rem; /* 17px */
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Anchored sections clear the fixed header */
 section[id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 4.5rem;
 }
 
 ::selection {
@@ -75,32 +90,80 @@ section[id] {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
+}
+
+/* ---------- Type scale: one definition per role ---------- */
+
+/* Hero name: bleeds to the viewport edges */
+@utility type-display {
+  font-size: 21vw;
+  font-weight: 800;
+  @media (min-width: 1024px) {
+    font-size: clamp(4.25rem, 16.4vw, 19rem);
+  }
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+
+/* Section titles */
+@utility type-h2 {
+  font-size: clamp(2.75rem, 7.4vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+/* Item titles: services, case studies, roles */
+@utility type-h3 {
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+/* Lead paragraphs */
+@utility type-lead {
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+/* Index numbers, dates, metadata */
+@utility type-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@keyframes scroll-cue {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(200%); }
 }
 
 @layer components {
-  /* Page container: 1200px max, consistent side padding */
+  /* Page container: wide editorial measure with consistent gutters */
   .shell {
-    @apply mx-auto w-full max-w-[1200px] px-6 sm:px-10;
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
   }
 
-  /* Section rhythm: heading column + content column on desktop */
+  /* 12-column editorial grid */
   .section-grid {
-    @apply grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-10;
-  }
-
-  .section-title {
-    @apply text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-ink lg:col-span-4;
+    @apply grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-8;
   }
 
   /* Primary pill button: lifts slightly, arrow slides on hover, presses on click */
   .btn-primary {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-7 text-[0.9375rem] font-medium text-accent-ink;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-7 text-[0.9375rem] font-medium text-paper;
+    transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.25s ease;
   }
   .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px -12px var(--accent);
+    background-color: var(--accent);
+    color: var(--accent-ink);
   }
   .btn-primary:active {
     transform: translateY(0) scale(0.98);
@@ -108,7 +171,6 @@ section[id] {
   .btn-primary:disabled {
     opacity: 0.6;
     transform: none;
-    box-shadow: none;
   }
 
   /* Small arrow inside a link or button that nudges on hover */
@@ -133,7 +195,18 @@ section[id] {
     transition: background-size 0.3s ease;
   }
   .link-underline:hover,
-  .link-underline:focus-visible {
+  .link-underline:focus-visible,
+  .group:hover .link-underline {
     background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
