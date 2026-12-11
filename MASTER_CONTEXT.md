@@ -340,11 +340,11 @@ Example:
 ```javascript
 export const projects = [
   {
-    id: "kitchen-hearth",
-    title: "Kitchen Hearth",
-    description: "AI-powered recipe creation platform.",
-    technologies: ["React", "Node.js", "MongoDB"],
-    image: "/images/kitchen-hearth.webp",
+    id: "viewspace-360",
+    title: "ViewSpace",
+    description: "360° virtual tour engine.",
+    technologies: ["Next.js", "Three.js", "PostgreSQL"],
+    image: "/img/viewspace-360.webp",
     featured: true,
     liveUrl: "",
     githubUrl: ""
