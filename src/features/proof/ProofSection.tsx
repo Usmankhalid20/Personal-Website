@@ -6,16 +6,18 @@ import { Reveal } from '@/components/primitives/Reveal';
 export default function ProofSection() {
   return (
     <Section id="proof" index="06" label="Proof" title="Evidence, not adjectives">
-      <dl className="grid grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="@container grid grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-4">
         {facts.map((fact, i) => (
           <Reveal
             key={fact.label}
             delay={i * 0.06}
-            className="border-b border-line py-8 sm:odd:border-r sm:odd:pr-8 sm:even:pl-8 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0"
+            className="min-w-0 border-b border-line py-8 sm:odd:border-r sm:odd:pr-8 sm:even:pl-8 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0"
           >
             <dt className="sr-only">{fact.label}</dt>
             <dd>
-              <span className="block whitespace-nowrap text-[clamp(3rem,5vw,4.75rem)] font-bold leading-none tracking-[-0.05em] text-ink">
+              {/* One size for every value, derived from the column width (list width ÷ columns,
+                  minus padding), so the longest one ("2.5+ years") always fits. */}
+              <span className="block whitespace-nowrap text-[min(4.75rem,calc(100cqi/4.9))] font-bold sm:text-[min(4.75rem,calc((50cqi-2rem)/4.9))] lg:text-[min(4.75rem,calc((25cqi-4rem)/4.9))] leading-none tracking-[-0.05em] text-ink">
                 {fact.value}
               </span>
               <span className="mt-4 block max-w-[28ch] text-[0.9375rem] text-muted" aria-hidden="true">
