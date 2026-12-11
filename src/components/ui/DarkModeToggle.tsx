@@ -1,19 +1,22 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { FiMoon, FiSun } from 'react-icons/fi';
 
-// The initial class is set by the inline script in app/layout.tsx,
-// so this only reads it and keeps localStorage in sync on toggle.
-export default function DarkModeToggle() {
-  const [isDark, setIsDark] = useState<boolean | null>(null);
+// The initial class is set by the inline script in app/layout.tsx; this reads
+// it from the DOM (null during SSR) and keeps localStorage in sync on toggle.
+const subscribe = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  return () => observer.disconnect();
+};
+const getSnapshot = () => document.documentElement.classList.contains('dark');
+const getServerSnapshot = () => null;
 
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains('dark'));
-  }, []);
+export default function DarkModeToggle() {
+  const isDark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const toggle = () => {
     const next = !isDark;
-    setIsDark(next);
     document.documentElement.classList.toggle('dark', next);
     try {
       localStorage.setItem('darkMode', String(next));

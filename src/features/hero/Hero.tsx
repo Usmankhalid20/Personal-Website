@@ -32,7 +32,6 @@ function DesktopPhoto({ asset }: { asset: Asset }) {
   return (
     <picture>
       <source media="(min-width: 1024px)" srcSet={srcSet} sizes={sizes} />
-      {/* eslint-disable-next-line @next/next/no-img-element -- art direction via <picture>, sources from getImageProps */}
       <img {...img} src={BLANK} alt={asset.alt} />
     </picture>
   );
