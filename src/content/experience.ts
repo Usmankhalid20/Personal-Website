@@ -35,15 +35,14 @@ export const roles: Role[] = [
     stack: ['React', 'Redux Toolkit', 'Node.js', 'Express', 'MongoDB', 'Mongoose'],
   },
   {
-    // CONFIRM(usman): exact start month — 2.5+ years of freelancing puts it around mid-2024.
     id: 'freelance',
     title: 'Full-stack Developer',
     company: 'Freelance',
-    period: '2024 – Present',
-    start: '2024-06',
+    period: 'Jan 2025 – Present',
+    start: '2025-01',
     type: 'Freelance',
     summary:
-      'Two and a half years building tailored web applications for clients — interface, API, data and deployment — alongside my in-house roles.',
+      'Building tailored web applications for clients — interface, API, data and deployment — alongside my in-house roles, since January 2025.',
     highlights: [
       'Full-stack web apps on MERN and Next.js, scoped and delivered end to end',
       'Array Design And Development: a responsive site with custom layouts and project showcases, matched to their brand',
