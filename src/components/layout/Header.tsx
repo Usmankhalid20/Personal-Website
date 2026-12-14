@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { site } from '@/content/site';
 import { cn } from '@/lib/utils';
+import { Logo } from '@/components/ui/Logo';
 import DarkModeToggle from '../ui/DarkModeToggle';
 
 export default function Header() {
@@ -41,7 +42,12 @@ export default function Header() {
       )}
     >
       <nav className="shell flex h-16 items-center justify-between gap-6" aria-label="Main">
-        <Link href="/" className="text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink" aria-label={`${site.name}, home`}>
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink"
+          aria-label={`${site.name}, home`}
+        >
+          <Logo />
           {site.name}
         </Link>
 
