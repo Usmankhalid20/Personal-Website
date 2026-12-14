@@ -222,3 +222,9 @@ section[id] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Full-screen image viewer: each screen settles in from a slight zoom */
+@keyframes lightbox-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}

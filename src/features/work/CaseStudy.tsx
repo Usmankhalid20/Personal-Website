@@ -4,6 +4,8 @@ import { Media } from '@/components/primitives/Media';
 import { Reveal } from '@/components/primitives/Reveal';
 import { RevealText } from '@/components/primitives/RevealText';
 import { ArrowLink } from '@/components/primitives/ArrowLink';
+import { Lightbox, LightboxTrigger } from '@/components/primitives/Lightbox';
+import type { Asset } from '@/content/types';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -19,7 +21,15 @@ function Block({ label, children }: { label: string; children: React.ReactNode }
 
 /** The full write-up for one project, at /work/[slug]. */
 export function CaseStudy({ project, next }: { project: Project; next: Project }) {
+  // Every screen on the page opens in one full-screen viewer, in reading order.
+  const viewable = [project.cover, ...project.gallery].filter((a) => a.kind === 'image' && a.src);
+  const zoomable = (asset: Asset, node: React.ReactNode) => {
+    const i = viewable.indexOf(asset);
+    return i < 0 ? node : <LightboxTrigger index={i} label={asset.alt}>{node}</LightboxTrigger>;
+  };
+
   return (
+    <Lightbox assets={viewable}>
     <article className="shell">
       <header className="pb-14 pt-12 lg:pb-20 lg:pt-16">
         <p className="type-label text-muted">
@@ -60,7 +70,10 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
         </Reveal>
       </header>
 
-      <Media asset={project.cover} priority sizes="(min-width: 1440px) 1344px, 100vw" className="aspect-[16/10]" mediaClassName="object-top" />
+      {zoomable(
+        project.cover,
+        <Media asset={project.cover} priority sizes="(min-width: 1440px) 1344px, 100vw" className="aspect-[16/10]" mediaClassName="object-top" />,
+      )}
 
       <Block label="The problem">
         <p className="type-lead text-ink">{project.problem}</p>
@@ -96,7 +109,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
         <section aria-label="Screens" className="grid gap-10 border-t border-line py-14 lg:py-20">
           {project.gallery.map((asset) => (
             <figure key={asset.label}>
-              <Media asset={asset} sizes="(min-width: 1440px) 1344px, 100vw" />
+              {zoomable(asset, <Media asset={asset} sizes="(min-width: 1440px) 1344px, 100vw" />)}
               {asset.caption && <figcaption className="type-label mt-4 text-muted">{asset.caption}</figcaption>}
             </figure>
           ))}
@@ -121,5 +134,6 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
         </span>
       </Link>
     </article>
+    </Lightbox>
   );
 }
