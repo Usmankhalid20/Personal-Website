@@ -61,6 +61,7 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <a
             href={`${base}#contact`}
+            data-magnetic
             className="hidden items-center gap-2 rounded-full border border-line px-4 py-1.5 text-[0.875rem] text-ink transition-colors hover:border-ink/40 sm:inline-flex"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
