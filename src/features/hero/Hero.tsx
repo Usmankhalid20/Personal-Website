@@ -100,10 +100,10 @@ export default function Hero() {
             </span>
           </h1>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
-            <a href="#contact" className="btn-primary">
+            <a href="#contact" className="btn-primary" data-magnetic>
               Start a project
             </a>
-            <a href="#work" className="group text-[0.9375rem] font-medium text-ink">
+            <a href="#work" className="group text-[0.9375rem] font-medium text-ink" data-magnetic>
               <span className="link-underline">See the work</span>
             </a>
           </div>

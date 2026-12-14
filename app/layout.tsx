@@ -4,6 +4,7 @@ import MotionProvider from '@/app/providers/MotionProvider';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import SmoothScroll from '@/components/layout/SmoothScroll';
+import CursorEffects from '@/components/layout/CursorEffects';
 import { site } from '@/content/site';
 import { personJsonLd, jsonLdScript } from '@/lib/seo';
 import './globals.css';
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <MotionProvider>
           <SmoothScroll />
+          <CursorEffects />
           <Header />
           {children}
           <Footer />

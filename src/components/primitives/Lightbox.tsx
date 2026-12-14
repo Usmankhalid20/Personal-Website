@@ -207,6 +207,7 @@ export function LightboxTrigger({
     <button
       type="button"
       onClick={() => api.open(index)}
+      data-tilt
       aria-label={`View full screen: ${label}`}
       className={cn('group/zoom relative block w-full cursor-zoom-in text-left', className)}
     >
